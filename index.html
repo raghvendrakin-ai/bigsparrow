@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big Sparrow</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#2a1252;--gold:#f472b6;--bg:#f6f2fb;--card:#fff;--ink:#24163f;--dim:#6b5b8c;--line:#e2d9f0;--a:#7c3aed}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+header{background:var(--navy);color:#fff;text-align:center;padding:calc(10px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:14px}
+.logo{width:clamp(56px,10vw,96px);height:clamp(56px,10vw,96px);border-radius:50%;background:#000}
+.brand{flex:1}
+.brand small{display:block;opacity:.85}
+.brand b{display:block;font:800 clamp(1.7rem,6vw,2.9rem)/1.1 "Baloo 2",system-ui,sans-serif;letter-spacing:.03em}
+.brand span{display:block;font-size:.9rem;opacity:.9}
+button,.tab{cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;display:inline-block}
+button.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab.on{background:var(--navy);color:#fff}
+#install{background:transparent;color:#fff;border-color:#fff7}
+nav#nav{background:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20}
+#toprow,#burger{display:none}
+#links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
+#links>li>a{display:block;padding:16px 12px;font-weight:700;font-size:.82rem;letter-spacing:.04em}
+#links a.on,#links>li>a:hover{color:var(--a);box-shadow:inset 0 -4px var(--gold)}
+.dd{position:relative}
+.sub{position:absolute;top:100%;left:0;min-width:170px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px #0003;animation:rise .2s}
+.sub a{display:block;padding:10px 16px}
+.sub a:hover{background:var(--bg)}
+@media(max-width:820px){#toprow{display:flex;gap:8px;padding:8px}#yrow{flex:1;display:flex;gap:6px}#yrow button{flex:1;padding:8px 4px;font-weight:700}#burger{display:block}#srow{display:flex;gap:8px;padding:0 8px 8px}#srow a{flex:1;text-align:center}#srow:empty{display:none}#links .dd{display:none}#links{display:none;flex-direction:column}nav.open #links{display:flex}.sub{position:static;box-shadow:none}header #install{display:none}}
+#ticker{display:flex;align-items:center;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+#ticker .lbl{background:var(--gold);color:var(--navy);font-weight:800;padding:10px 14px;white-space:nowrap}
+#ticker .run{flex:1;overflow:hidden;white-space:nowrap;padding:0 8px}
+#ticker .run span{display:inline-block;padding-left:100%;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+#ticker>button{margin:4px 8px}
+#quick{background:#1c0b3a;color:#fff;display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:8px 16px}
+#quick .lbl{background:var(--gold);color:var(--navy);font-weight:800;padding:5px 12px;border-radius:4px}
+#quick a:hover{text-decoration:underline}
+main{max-width:1100px;margin:auto;padding:16px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:22px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.feature{background:var(--navy);color:#fff;border-left:6px solid var(--gold);padding:16px;animation:rise .5s both}
+.feature small{color:var(--gold);letter-spacing:.1em;font-weight:700;display:block}
+.feature h2{margin:6px 0}
+.feature img{width:100%;height:clamp(180px,40vw,360px);object-fit:cover;border-radius:4px;margin:10px 0}
+.sl-wrap{position:relative;overflow:hidden}
+.sl-track{display:flex;transition:transform .7s ease}
+.sl-slide{flex:0 0 100%;min-width:0}
+.sl-btn{position:absolute;top:40%;width:42px;height:42px;border-radius:50%;padding:0;font-size:1.6rem;line-height:1;background:#000a;color:#fff;border:0}
+.sl-btn.l{left:6px}.sl-btn.r{right:6px}
+.sl-dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.sl-dots i{width:9px;height:9px;border-radius:50%;background:#fff5;cursor:pointer}
+.sl-dots i.on{background:var(--gold)}
+.feature p{white-space:pre-wrap;overflow-wrap:anywhere}
+.board{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);animation:rise .6s both}
+.board h2{margin:0;background:var(--navy);color:#fff;text-align:center;padding:14px}
+.nrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.nrow input{flex:1 1 180px;margin:0}
+.board p{margin:0;padding:10px 14px;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.board a{display:block;padding:10px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.board a:hover{background:var(--bg)}
+.board small,.post small{color:var(--dim);display:block}
+input,textarea,select{width:100%;margin-bottom:10px;padding:12px 14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;font:inherit}
+.search{display:flex;gap:10px}
+h3{color:var(--navy)}
+h2{color:var(--navy)}.feature h2,.board h2{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.box,.post,form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;animation:rise .4s both;box-shadow:0 2px 8px #2a125218}
+.box{transition:transform .2s,border-color .2s;overflow-wrap:anywhere;border-bottom:4px solid var(--gold)}
+.box:hover,.box:active{transform:translateY(-4px);border-color:var(--navy)}
+.box i{display:block;font-style:normal;font-size:2.3rem}
+.box small{display:block;color:var(--dim)}
+.community{display:flex;align-items:center;gap:20px;margin-top:16px}
+.community i{font-size:3.2rem}
+.bubble{margin-left:auto;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:linear-gradient(135deg,var(--navy),var(--a));color:#fff}
+.post{margin-bottom:12px}
+.post p{white-space:pre-wrap;overflow-wrap:anywhere}
+.post img{max-width:100%;max-height:420px;border-radius:10px;display:block}
+.file{text-decoration:underline;overflow-wrap:anywhere}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:480px){.box{padding:14px}.community .bubble{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#ticker .run span{padding-left:0}}
+footer{margin-top:40px;background:var(--navy);color:#cfd6f5;border-top:4px solid var(--gold);text-align:center;padding:28px 16px 96px}
+footer b{display:block;color:#fff;font-size:1.25rem;margin:8px 0}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+#msgs{height:max(200px,calc(100vh - 470px));height:max(200px,calc(100dvh - 470px));overflow-y:auto;margin:8px 0}
+.chatbar{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.chatbar>input{margin-bottom:8px}
+.chatpage footer{display:none}
+.chatpage main{padding-bottom:0}
+.msg{width:fit-content;max-width:85%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:6px 0;overflow-wrap:anywhere}
+.msg.me{margin-left:auto;background:#efe3ff}
+.send{display:flex;gap:8px;padding:10px;animation:none}
+.send input{margin:0;min-width:0}
+html{font-size:clamp(14px,.4vw + 13px,18px)}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+#fab{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;background:var(--navy);border:3px solid var(--gold);box-shadow:0 8px 24px #0006;transition:transform .2s}
+#fab:hover{transform:scale(1.1)}
+#fab[hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="icon-192.png" alt="">
+  <div class="brand"><small>BCA Study Portal</small><b>BIG SPARROW</b><span>Notes · Assignments · Student Help</span><span>Created by Raghvendra (BCA FY)</span></div>
+  <button id="install">📲 Install</button>
+</header>
+<nav id="nav"><div id="toprow"><div id="yrow"></div><button id="burger" aria-label="Menu">☰</button></div><div id="srow"></div><ul id="links"></ul></nav>
+<div id="ticker"><span class="lbl">Announcements</span><div class="run"></div><button id="nedit" hidden>✏️ Edit</button></div>
+<div id="quick"></div>
+<main><div id="app"></div></main>
+
+<a id="fab" href="#/chat" aria-label="Open chat">💬</a>
+<footer>
+  <b>BIG SPARROW (Raghvendra)</b>
+  Big Sparrow · Notes, help &amp; chat
+  <nav><a class="tab" href="#/about">About</a>
+    <a class="tab" href="mailto:admin.bigsparrow@gmail.com">✉️ Email</a>
+    <span id="foot-insta"></span></nav>
+  <small>© 2026 BIG SPARROW. All rights reserved.</small>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== Add your Supabase details here ===== */
+const SUPABASE_URL = "https://asedwjqnavvbaslgdizp.supabase.co";
+const SUPABASE_KEY = "sb_publishable__tCda4WuiivHh6GnvzYPgA_e5rzlQD0";
+const ADMIN_DOMAIN = "@example.com";
+const INSTAGRAM_ID = "bigsparrow.in";  // without @
+/* ============================================= */
+
+const db = SUPABASE_URL.startsWith("https://") && window.supabase
+  ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const YEARS = {FY:[1,2], SY:[3,4], TY:[5,6]};
+const FOLDERS = [
+  ["pst","PST","Problem Solving","📘"],
+  ["ca","CAO","Computer Architecture","🖥️"],
+  ["mfcs","MFCS","Math Foundations","➗"],
+  ["ge","GE","General English","🌍"],
+  ["asg","Assignments","Assignments","📝"],
+  ["imp","IMP","Important","⭐"]
+];
+const DEFAULTS = Object.fromEntries(FOLDERS.map(f => [f[0], [f[1], f[2]]]));
+let isAdmin = false, user = null, openYear = null, drawNo = 0;
+const setUser = u => { user = u; isAdmin = u?.email === "bigsparrow1000" + ADMIN_DOMAIN; };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+
+function route(){
+  let [y, s, page] = location.hash.slice(2).split("/");
+  if (["about","admin","chat","help","programs","team","tc"].includes(y)) return {y:"FY", s:1, page:y, arg:s};
+  if (!YEARS[y]) y = "FY";
+  s = YEARS[y].includes(+s) ? +s : YEARS[y][0];
+  return {y, s, page};
+}
+
+const insta = () => `<a class="tab insta" href="https://www.instagram.com/${INSTAGRAM_ID}/" target="_blank" rel="noopener">Instagram: @${INSTAGRAM_ID}</a>`;
+document.querySelector("#foot-insta").innerHTML = insta();
+
+let channel = null, joining = null;
+async function setting(key){
+  if (!db) return null;
+  const {data} = await db.from("settings").select("value").eq("key", key).maybeSingle();
+  return data?.value ?? null;
+}
+const setSetting = (key, value) => db.from("settings").upsert({key, value});
+
+let folderCfg = {};
+async function loadFolders(){
+  try { folderCfg = JSON.parse(await setting("folders") || "{}") || {}; } catch { folderCfg = {}; }
+}
+const cfgFor = n => folderCfg[n] || (FOLDERS.some(f => folderCfg[f[0]])
+  ? Object.fromEntries(FOLDERS.filter(f => folderCfg[f[0]]).map(f => [f[0], folderCfg[f[0]]])) : {});
+function applyFolders(sem){
+  const c = cfgFor(sem);
+  FOLDERS.forEach(f => { f[1] = c[f[0]]?.name || DEFAULTS[f[0]][0]; f[2] = c[f[0]]?.desc || DEFAULTS[f[0]][1]; });
+}
+async function saveFolders(sem, values, all){
+  const o = {};
+  for (let n = 1; n <= 6; n++) o[n] = cfgFor(n);
+  (all ? [1, 2, 3, 4, 5, 6] : [sem]).forEach(n => o[n] = values);
+  const {error} = await setSetting("folders", JSON.stringify(o));
+  if (!error) folderCfg = o;
+  return error;
+}
+
+async function notice(){
+  const text = await setting("notice") || "", run = $("#ticker .run"), btn = $("#nedit");
+  run.innerHTML = `<span>🔔 ${esc(text || "Welcome to Big Sparrow. Notes, assignments and updates appear here.")}</span>`;
+  btn.hidden = !isAdmin; btn.textContent = "✏️ Edit";
+  btn.onclick = () => {
+    run.innerHTML = `<input maxlength="300" value="${esc(text)}" style="margin:4px 0">`;
+    btn.textContent = "Save";
+    btn.onclick = async () => { await setSetting("notice", run.querySelector("input").value.trim()); notice(); };
+  };
+}
+
+async function extra(page, arg, me){
+  const app = $("#app"), back = `<p><a class="tab" href="#/FY/1">← Back</a></p>`;
+  app.innerHTML = back + "Loading…";
+  if (!db) { app.innerHTML = back + "Setup pending: add the Supabase URL and key."; return; }
+
+  if (page === "programs") {
+    const {data} = await db.from("posts").select("*").eq("folder", "program").order("created_at", {ascending:false});
+    if (me !== drawNo) return;
+    app.innerHTML = back + `<h2>College Programs</h2>${isAdmin ? `<form id="f"><input name="heading" placeholder="Main heading" maxlength="120" required>
+      <input type="file" name="file" accept=".jpg,.jpeg,.png" required><textarea name="body" placeholder="Description" maxlength="2000"></textarea>
+      <button class="main">Post</button></form><br>` : ""}<div id="list"></div>`;
+    if (isAdmin) $("#f").onsubmit = e => save(e, 1, "program");
+    items($("#list"), data || [], "No programs posted yet.");
+  }
+
+  if (page === "team") {
+    const text = await setting("team") ?? "Raghvendra (BCA FY) Student\nAge : 19 Years";
+    if (me !== drawNo) return;
+    app.innerHTML = back + `<div class="post"><h2>Working Team</h2><p>${esc(text)}</p></div>
+      ${isAdmin ? `<textarea id="team" rows="6">${esc(text)}</textarea><button class="main" id="ts">Save</button>` : ""}`;
+    if (isAdmin) $("#ts").onclick = async () => { await setSetting("team", $("#team").value); render(); };
+  }
+
+  if (page === "tc") {
+    const list = [["tc_notes","Notes Viewing T&amp;C"],["tc_community","Community T&amp;C"],["tc_chat","Chat T&amp;C"]];
+    const paths = await Promise.all(list.map(x => setting(x[0])));
+    if (me !== drawNo) return;
+    app.innerHTML = back + `<h2>Terms and Conditions</h2>` + list.map(([key, name], i) => `<div class="post">
+      ${paths[i] ? `<a class="file" target="_blank" rel="noopener" href="${esc(db.storage.from("files").getPublicUrl(paths[i]).data.publicUrl)}">📄 ${name}</a>` : `📄 ${name} <small>(not uploaded yet)</small>`}
+      ${isAdmin ? `<p><input type="file" accept=".pdf" data-key="${key}"></p>` : ""}</div>`).join("");
+    app.querySelectorAll("[data-key]").forEach(input => input.onchange = async () => {
+      const path = `notes/tc/${crypto.randomUUID()}.pdf`;
+      const {error} = await db.storage.from("files").upload(path, input.files[0]);
+      if (!error) { await setSetting(input.dataset.key, path); render(); }
+    });
+  }
+
+  if (page === "chat" || page === "help") return chat(page === "help", arg, me);
+}
+
+async function chat(priv, arg, me){
+  const app = $("#app");
+  if (!user) {
+    joining ||= db.auth.signInAnonymously();
+    const {data, error} = await joining; joining = null;
+    if (error) { app.textContent = "Chat is unavailable. Enable anonymous sign-ins in Supabase."; return; }
+    setUser(data.user);
+  }
+  if (me !== drawNo) return;
+  const tabs = `<nav class="tabs"><a class="tab" href="#/FY/1">← Back</a><a class="tab ${priv ? "" : "on"}" href="#/chat">Everyone</a>
+    <a class="tab ${priv ? "on" : ""}" href="#/help">${isAdmin ? "Admin inbox" : "Chat with admin"}</a></nav>`;
+  if (priv && isAdmin && !arg) {
+    const {data} = await db.from("messages").select("*").not("thread", "is", null).order("id", {ascending:false}).limit(500);
+    if (me !== drawNo) return;
+    const seen = new Map();
+    (data || []).forEach(m => { const t = seen.get(m.thread) || {last: m.body}; if (!m.is_admin) t.name ||= m.name; seen.set(m.thread, t); });
+    app.innerHTML = tabs + ([...seen].map(([id, t]) => `<a class="post" style="display:block" href="#/help/${id}"><b>${esc(t.name || "Student")}</b><p>${esc(t.last)}</p></a>`).join("") || "No messages yet.");
+    return;
+  }
+  const thread = priv ? (isAdmin ? arg : user.id) : null;
+  app.innerHTML = tabs + `<div id="msgs"></div><div class="chatbar">${isAdmin ? "" : `<input id="who" placeholder="Your name" maxlength="40">`}
+    <form class="send" id="send"><button class="main">Send</button><input id="text" placeholder="Type a message" maxlength="500" autocomplete="off"></form></div>`;
+  const load = async () => {
+    let q = db.from("messages").select("*");
+    q = thread ? q.eq("thread", thread) : q.is("thread", null);
+    const {data} = await q.order("id", {ascending:false}).limit(100);
+    if (me !== drawNo || !data) return;
+    const box = $("#msgs");
+    box.innerHTML = data.reverse().map(m => `<div class="msg ${m.sender === user.id ? "me" : ""}"><small>${m.is_admin ? "Admin ✓" : esc(m.name || "Student")}</small><div>${esc(m.body)}</div>
+      ${isAdmin ? `<button data-del="${m.id}">Delete</button>` : ""}</div>`).join("") || "No messages yet.";
+    box.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { await db.from("messages").delete().eq("id", b.dataset.del); load(); });
+    box.scrollTop = box.scrollHeight;
+  };
+  $("#send").onsubmit = async e => {
+    e.preventDefault();
+    const input = $("#text"), body = input.value.trim();
+    if (!body) return;
+    const {error} = await db.from("messages").insert({thread, body, name: $("#who")?.value.trim() || null, is_admin: isAdmin});
+    if (!error) { input.value = ""; load(); }
+  };
+  channel = db.channel("chat" + me).on("postgres_changes", {event:"*", schema:"public", table:"messages"}, load).subscribe();
+  load();
+}
+
+let sliderTimer = null;
+function startSlider(root, n){
+  clearInterval(sliderTimer);
+  if (n < 2) return;
+  let i = 0;
+  const track = root.querySelector(".sl-track"), dots = root.querySelectorAll(".sl-dots i");
+  const go = k => {
+    i = (k + n) % n;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    dots.forEach((d, j) => d.classList.toggle("on", j === i));
+  };
+  const stop = () => clearInterval(sliderTimer);
+  const play = () => { stop(); sliderTimer = setInterval(() => go(i + 1), 10000); };
+  root.addEventListener("mouseenter", stop);   // pointer on the photos: pause
+  root.addEventListener("mouseleave", play);   // pointer away: continue every 10 seconds
+  root.addEventListener("touchstart", stop, {passive:true});
+  root.addEventListener("touchend", play, {passive:true});
+  root.querySelector(".sl-btn.l").onclick = () => go(i - 1);
+  root.querySelector(".sl-btn.r").onclick = () => go(i + 1);
+  dots.forEach(d => d.onclick = () => go(+d.dataset.i));
+  go(0); play();
+}
+
+async function render(){
+  const {y, s, page, arg} = route(), me = ++drawNo, app = $("#app");
+  applyFolders(s);
+  document.body.classList.toggle("chatpage", page === "chat" || page === "help");
+  clearInterval(sliderTimer);
+  const special = ["about","admin","chat","help","programs","team","tc"].includes(page);
+  const li = (href, text) => `<li><a href="${href}">${text}</a></li>`;
+  $("#links").innerHTML = li("#/FY/1", "HOME") + Object.keys(YEARS).map(k =>
+    `<li class="dd"><a href="#" data-y="${k}" class="${!special && k === y ? "on" : ""}">BCA ${k} ▾</a>${openYear === k ?
+      `<div class="sub">${YEARS[k].map(n => `<a href="#/${k}/${n}">Semester ${n}</a>`).join("")}</div>` : ""}</li>`).join("") +
+    li("#/programs", "COLLEGE PROGRAMS") + li("#/chat", "CHAT") + li("#/team", "WORKING TEAM") + li("#/tc", "T&amp;C") + li("#/about", "ABOUT") +
+    (isAdmin ? `<li><a href="#" id="out">LOGOUT ADMIN</a></li>` : li("#/admin", "ADMIN LOGIN"));
+  $("#yrow").innerHTML = Object.keys(YEARS).map(k =>
+    `<button class="tab ${!special && k === y ? "on" : ""}" data-y="${k}">BCA ${k} ▾</button>`).join("");
+  $("#srow").innerHTML = openYear ? YEARS[openYear].map(n =>
+    `<a class="tab ${!special && openYear === y && n === s ? "on" : ""}" href="#/${openYear}/${n}">Semester ${n}</a>`).join("") : "";
+  $("#yrow").querySelectorAll("[data-y]").forEach(b => b.onclick = () => {
+    openYear = openYear === b.dataset.y ? null : b.dataset.y; render();
+  });
+  $("#srow").querySelectorAll("a").forEach(a => a.onclick = () => {
+    openYear = null;
+    if (a.getAttribute("href") === location.hash) render();
+  });
+  $("#links").querySelectorAll("[data-y]").forEach(a => a.onclick = e => {
+    e.preventDefault(); openYear = openYear === a.dataset.y ? null : a.dataset.y; render();
+  });
+  $("#links").querySelectorAll(".sub a").forEach(a => a.onclick = () => {
+    openYear = null;
+    if (a.getAttribute("href") === location.hash) render();
+  });
+  if (isAdmin) $("#out").onclick = async e => { e.preventDefault(); await db.auth.signOut(); setUser(null); render(); };
+  $("#quick").innerHTML = `<span class="lbl">Quick Links</span><a href="#/${y}/${s}/community">COMMUNITY</a><a href="#/chat">Chat</a><a href="#/${y}/${s}/saved">Saved</a><a href="#/programs">College Programs</a>`;
+  if (channel) { db.removeChannel(channel); channel = null; }
+  notice();
+  $("#fab").hidden = page === "chat" || page === "help";
+  if (["chat","help","programs","team","tc"].includes(page)) return extra(page, arg, me);
+
+  if (page === "about") {
+    app.innerHTML = `<p><a class="tab" href="#/FY/1">← Back</a></p>
+      <div class="post"><h2>ABOUT</h2>
+      <p>This Website will help student access Notes, Assignments, Information.</p>
+      <p>About Developer : Raghvendra (BCA FY) Student.</p>
+      <p>Contact/Mail : <a class="file" href="mailto:admin.bigsparrow@gmail.com">admin.bigsparrow@gmail.com</a></p>
+      <p>${insta()}</p></div>`;
+    return;
+  }
+  if (page === "admin") return loginPage();
+
+  const base = `#/${y}/${s}`;
+  const folder = FOLDERS.find(f => f[0] === page);
+  const community = page === "community", saved = page === "saved";
+
+  if (!folder && !community && !saved) {
+    const home = rows => `<h3>📂 NOTES FOLDERS</h3><div class="grid">${FOLDERS.map(f =>
+      `<a class="box" href="${base}/${f[0]}"><i>${f[3]}</i><b>${f[1]}</b><small>${f[2]} · ${rows.filter(p => p.folder === f[0]).length} files</small></a>`).join("")}</div>
+      <a class="box community" href="${base}/community"><i>👥</i><span><b>COMMUNITY</b><small>Your work and images</small></span><span class="bubble">💬</span></a>`;
+    const date = p => new Date(p.created_at).toLocaleDateString("en-IN");
+    const slide = p => `<div class="sl-slide"><small>COLLEGE PROGRAM</small><h2>${esc(p.title)}</h2><small>${date(p)}</small>${p.file_path ?
+      `<img src="${esc(db.storage.from("files").getPublicUrl(p.file_path).data.publicUrl)}" alt="">` : ""}<p>${esc(p.body)}</p></div>`;
+    const feature = list => list.length ? `<div class="sl-wrap"><div class="sl-track">${list.map(slide).join("")}</div>
+      ${list.length > 1 ? `<button class="sl-btn l" aria-label="Previous">‹</button><button class="sl-btn r" aria-label="Next">›</button>` : ""}</div>
+      ${list.length > 1 ? `<div class="sl-dots">${list.map((_, i) => `<i data-i="${i}"></i>`).join("")}</div>` : ""}
+      <a class="tab" href="#/programs">All programs</a>`
+      : `<small>COLLEGE PROGRAM</small><h2>No programs posted yet</h2>`;
+    const parseBoard = t => {
+      try { const a = JSON.parse(t); if (Array.isArray(a)) return a.filter(x => x && x.text); } catch {}
+      return (t || "").split("\n").map(x => x.trim()).filter(Boolean).map(text => ({text}));
+    };
+    const safe = u => {
+      try { const x = new URL(/^[a-z]+:/i.test(u) ? u : "https://" + u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; }
+    };
+    const board = t => parseBoard(t).map(n => { const u = n.link && safe(n.link);
+      return u ? `<p>🔔 <a class="file" href="${esc(u)}" target="_blank" rel="noopener">${esc(n.text)}</a></p>` : `<p>🔔 ${esc(n.text)}</p>`; }).join("")
+      || `<p>No notices yet.</p>`;
+    app.innerHTML = `<aside class="board" style="margin-bottom:22px"><h2>Notice Board</h2><div id="bd">${board("")}</div>
+      ${isAdmin ? `<div style="padding:10px 14px"><button id="bedit">✏️ Edit Notice Board</button></div>` : ""}</aside>
+      ${isAdmin ? `<p><button id="fedit">✏️ Edit folder names</button></p>` : ""}
+      <div class="search"><input id="q" type="search" placeholder="🔎 Search note titles..." aria-label="Search notes">
+      <a class="tab" style="margin-bottom:10px;white-space:nowrap" href="${base}/saved">⭐ Saved (${stars().length})</a></div><div id="view">${home([])}</div>
+      <article class="feature" id="feat" style="margin-top:22px">${feature([])}</article>`;
+    if (!db) return;
+    const [{data}, {data: progs}, btext] = await Promise.all([
+      db.from("posts").select("*").eq("sem", s).not("folder", "in", "(community,program)").order("created_at", {ascending:false}).limit(1000),
+      db.from("posts").select("*").eq("folder", "program").order("created_at", {ascending:false}).limit(10),
+      setting("board")]);
+    if (me !== drawNo || !data) return;
+    $("#feat").innerHTML = feature(progs || []);
+    startSlider($("#feat"), (progs || []).length);
+    $("#bd").innerHTML = board(btext);
+    if (isAdmin) $("#bedit").onclick = () => {
+      const row = n => `<div class="nrow"><input class="nt" placeholder="Notice text" maxlength="200" value="${esc(n.text || "")}">
+        <input class="nl" placeholder="Link (optional)" value="${esc(n.link || "")}"><button type="button" class="nx" aria-label="Remove">✕</button></div>`;
+      const old = parseBoard(btext);
+      $("#bd").innerHTML = `<div style="padding:10px 14px"><div id="rows">${(old.length ? old : [{}]).map(row).join("")}</div>
+        <button type="button" id="nadd">+ Add notice</button> <button class="main" id="bsave">Save</button> <button id="bcancel">Cancel</button><p id="bmsg"></p></div>`;
+      $("#rows").onclick = e => { if (e.target.classList.contains("nx")) e.target.parentElement.remove(); };
+      $("#nadd").onclick = () => $("#rows").insertAdjacentHTML("beforeend", row({}));
+      $("#bcancel").onclick = () => render();
+      $("#bsave").onclick = async () => {
+        const list = [...document.querySelectorAll(".nrow")].map(r => ({text: r.querySelector(".nt").value.trim(), link: r.querySelector(".nl").value.trim()})).filter(n => n.text);
+        const {error} = await setSetting("board", JSON.stringify(list));
+        if (error) $("#bmsg").textContent = "Save failed. Please login as admin again."; else render();
+      };
+    };
+    if (isAdmin) $("#fedit").onclick = () => {
+      $("#view").innerHTML = `<form id="ff"><h3>Edit folder names: Semester ${s}</h3>${FOLDERS.map(f => `<div class="nrow"><b style="font-size:1.6rem">${f[3]}</b>
+        <input name="n_${f[0]}" maxlength="30" placeholder="Folder name" value="${esc(f[1])}">
+        <input name="d_${f[0]}" maxlength="40" placeholder="Short description" value="${esc(f[2])}"></div>`).join("")}
+        <label><input type="checkbox" name="all" style="width:auto"> Use these names for all semesters</label><br>
+        <button class="main" id="fsave">Save</button> <button type="button" id="fcancel">Cancel</button> <button type="button" id="freset">Reset this semester</button><p id="fmsg"></p></form>`;
+      $("#fcancel").onclick = () => render();
+      $("#freset").onclick = async () => { await saveFolders(s, {}, false); render(); };
+      $("#ff").onsubmit = async e => {
+        e.preventDefault();
+        const o = {};
+        FOLDERS.forEach(f => { o[f[0]] = {name: e.target["n_" + f[0]].value.trim(), desc: e.target["d_" + f[0]].value.trim()}; });
+        const error = await saveFolders(s, o, e.target.all.checked);
+        if (error) { $("#fmsg").textContent = "Save failed. Please login as admin again."; return; }
+        render();
+      };
+    };
+    const show = () => {
+      const q = $("#q").value.trim().toLowerCase();
+      if (!q) { $("#view").innerHTML = home(data); return; }
+      items($("#view"), data.filter(p => `${p.body} ${p.file_name} unit ${p.unit}`.toLowerCase().includes(q)), "No notes found.");
+    };
+    $("#q").oninput = show;
+    show();
+    return;
+  }
+
+  const canPost = community || (isAdmin && !saved);
+  app.innerHTML = `<p><a class="tab" href="${base}">← Back</a></p>
+    <h2>${community ? "COMMUNITY" : saved ? "Saved notes" : folder[1]}${saved ? "" : `, Semester ${s}`}</h2>
+    ${canPost ? `<form id="f" style="margin-bottom:12px">
+      ${community ? `<input name="who" placeholder="Your name" maxlength="40">` : ""}
+      <textarea name="body" placeholder="${community ? "Write something" : "Description"}" maxlength="2000"></textarea>
+      ${community ? "" : `<select name="unit" aria-label="Unit"><option value="">No unit</option>${[1,2,3,4,5,6].map(n => `<option value="${n}">Unit ${n}</option>`).join("")}</select>`}
+      <input type="file" name="file" accept="${community ? ".jpg,.jpeg,.png,.pdf" : ".jpg,.jpeg,.png,.pdf,.docx,.pptx,.txt"}">
+      <button class="main">${community ? "Post" : "Upload"}</button></form>` : ""}
+    ${community || saved ? "" : `<nav class="tabs" id="units">${[0,1,2,3,4,5,6].map(n => `<button data-u="${n}">${n ? "Unit " + n : "All"}</button>`).join("")}</nav>`}
+    <div id="list">Loading…</div>`;
+
+  if (!db) { $("#list").textContent = "Setup pending: add the Supabase URL and key in index.html."; return; }
+  if (canPost) $("#f").onsubmit = e => save(e, s, page);
+  let query = db.from("posts").select("*");
+  query = saved ? query.in("id", stars()) : query.eq("sem", s).eq("folder", page);
+  const {data, error} = await query.order("created_at", {ascending:false}).limit(200);
+  if (me !== drawNo) return;
+  if (error) { $("#list").textContent = "Could not load. Check your internet and refresh."; return; }
+  app.querySelectorAll("[data-u]").forEach(b => b.onclick = () =>
+    items($("#list"), data.filter(p => !+b.dataset.u || p.unit === +b.dataset.u), "No notes in this unit."));
+  items($("#list"), data, saved ? "Tap ☆ Save on a note to keep it here." : community ? "No posts yet." : "No notes uploaded yet.");
+}
+
+function stars(){
+  try { return JSON.parse(localStorage.getItem("saved")) || []; } catch { return []; }
+}
+
+function items(el, data, empty){
+  if (!data.length) { el.textContent = empty; return; }
+  el.innerHTML = data.map(p => {
+    let file = "";
+    if (p.file_path) {
+      const url = esc(db.storage.from("files").getPublicUrl(p.file_path).data.publicUrl);
+      file = /\.(jpe?g|png)$/i.test(p.file_path)
+        ? `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="Uploaded image" loading="lazy"></a>`
+        : `<a class="file" href="${url}" target="_blank" rel="noopener">📄 ${esc(p.file_name)}</a>`;
+    }
+    return `<div class="post">${p.folder === "community" ? `<b>${esc(p.author || "Student")}</b>` : ""}
+      ${p.title ? `<h2>${esc(p.title)}</h2>${file}` : ""}
+      <p>${esc(p.body)}</p>${p.unit ? `<p><small>Unit ${p.unit}</small></p>` : ""}${p.title ? "" : file}
+      <small>${new Date(p.created_at).toLocaleDateString("en-IN")}</small>
+      <button data-star="${p.id}">${stars().includes(p.id) ? "★ Saved" : "☆ Save"}</button>
+      ${isAdmin ? `<button data-id="${p.id}" data-path="${esc(p.file_path)}">Delete</button>` : ""}</div>`;
+  }).join("");
+
+  el.querySelectorAll("[data-star]").forEach(b => b.onclick = () => {
+    const id = +b.dataset.star, list = stars(), on = !list.includes(id);
+    try { localStorage.setItem("saved", JSON.stringify(on ? [...list, id] : list.filter(x => x !== id))); } catch {}
+    b.textContent = on ? "★ Saved" : "☆ Save";
+  });
+  el.querySelectorAll("[data-id]").forEach(b => b.onclick = async () => {
+    if (b.textContent === "Delete") { b.textContent = "Tap again to delete"; return; }
+    if (b.dataset.path) await db.storage.from("files").remove([b.dataset.path]);
+    const {error} = await db.from("posts").delete().eq("id", b.dataset.id);
+    if (error) b.textContent = "Delete failed"; else render();
+  });
+}
+
+async function save(e, sem, folder){
+  e.preventDefault();
+  const form = e.target, btn = form.querySelector("button");
+  const body = form.body.value.trim(), file = form.file.files[0];
+  if (!body && !file) return;
+  if (file && file.size > 10 * 1024 * 1024) { btn.textContent = "File must be under 10 MB"; return; }
+  btn.disabled = true; btn.textContent = "Uploading…";
+  let path = null;
+  if (file) {
+    const ext = file.name.split(".").pop().toLowerCase();
+    path = `${folder === "community" ? "community" : "notes"}/${sem}/${crypto.randomUUID()}.${ext}`;
+    const {error} = await db.storage.from("files").upload(path, file);
+    if (error) return fail();
+  }
+  const {error} = await db.from("posts").insert({
+    sem, folder, body, unit: +form.unit?.value || null, title: form.heading?.value.trim() || null, author: form.who?.value.trim() || null,
+    file_path: path, file_name: file?.name || null
+  });
+  if (error) return fail();
+  render();
+  function fail(){ btn.disabled = false; btn.textContent = "Failed. Try again"; }
+}
+
+function loginPage(){
+  $("#app").innerHTML = `<form id="login" style="max-width:420px;margin:24px auto">
+    <h2>Admin Login</h2>
+    <input name="uid" placeholder="User ID" autocomplete="username">
+    <input name="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <button type="button" id="go" class="main">Login</button> <a class="tab" href="#/FY/1">Cancel</a>
+    <p id="msg"></p></form>`;
+  const form = $("#login"), btn = $("#go"), msg = $("#msg");
+  const run = async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    if (!db) { msg.textContent = "Not connected: add your Supabase URL and key in index.html (check your internet too)."; return; }
+    let email = form.uid.value.trim().toLowerCase();
+    const password = form.pw.value;
+    if (!email) { msg.textContent = "Enter your User ID."; return; }
+    if (password.length < 6) { msg.textContent = "Password needs at least 6 characters."; return; }
+    email += ADMIN_DOMAIN;
+    btn.disabled = true; msg.textContent = "Please wait…";
+    try {
+      const {data, error} = await db.auth.signInWithPassword({email, password});
+      if (error) msg.textContent = error.message;
+      else {
+        setUser(data.user);
+        if (location.hash === "#/FY/1") render(); else location.replace("#/FY/1");
+      }
+    } catch (err) { msg.textContent = "Error: " + err.message; }
+    btn.disabled = false;
+  };
+  btn.onclick = run;
+  form.onsubmit = run;
+}
+
+$("#burger").onclick = () => $("#nav").classList.toggle("open");
+$("#links").addEventListener("click", e => {
+  const a = e.target.closest("a");
+  if (a && !a.dataset.y) $("#nav").classList.remove("open");
+});
+let prompt_ = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt_ = e; });
+$("#install").onclick = () => {
+  if (prompt_) { prompt_.prompt(); prompt_ = null; }
+  else $("#install").textContent = "Browser menu → Add to Home screen";
+};
+
+/* Back button: try to keep the visitor on the site at the home page */
+let armed = false;
+addEventListener("pointerdown", () => {
+  if (armed) return;
+  armed = true;
+  const here = location.hash || "#/FY/1";
+  history.replaceState({guard:true}, "", "#/FY/1");
+  history.pushState(null, "", here);
+}, true);
+addEventListener("popstate", e => {
+  if (e.state?.guard) history.pushState(null, "", "#/FY/1");
+  render();
+});
+addEventListener("hashchange", render);
+
+(async () => {
+  if (db) { setUser((await db.auth.getSession()).data.session?.user || null); await loadFolders(); }
+  render();
+})();
+</script>
+</body>
+</html>
